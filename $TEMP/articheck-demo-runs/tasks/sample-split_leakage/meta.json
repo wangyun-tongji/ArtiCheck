@@ -1,0 +1,11 @@
+{
+  "id": "sample-split_leakage",
+  "title": "Data split · 数据划分核查",
+  "paper_id": "toy-artifact-v1-split_leakage",
+  "repo_id": "toy-artifact-v1",
+  "manifest_path": "D:\\比赛项目\\比赛项目完善\\ArtiCheck-main\\$TEMP\\articheck-demo-runs\\samples\\split_leakage\\task.json",
+  "trusted_sample": true,
+  "sample_id": "split_leakage",
+  "created_at": "2026-11-27T14:08:02.126683+00:00",
+  "claim_count": 3
+}

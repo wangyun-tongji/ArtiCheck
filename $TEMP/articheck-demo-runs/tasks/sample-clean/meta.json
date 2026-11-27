@@ -1,0 +1,11 @@
+{
+  "id": "sample-clean",
+  "title": "Clean artifact · 正常对照",
+  "paper_id": "toy-artifact-v1-clean",
+  "repo_id": "toy-artifact-v1",
+  "manifest_path": "D:\\比赛项目\\比赛项目完善\\ArtiCheck-main\\$TEMP\\articheck-demo-runs\\samples\\clean\\task.json",
+  "trusted_sample": true,
+  "sample_id": "clean",
+  "created_at": "2026-11-27T14:08:02.136637+00:00",
+  "claim_count": 3
+}

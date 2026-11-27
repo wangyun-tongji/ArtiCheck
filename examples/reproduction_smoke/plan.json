@@ -1,0 +1,321 @@
+{
+  "format": "articheck-reproduction-plan-v1",
+  "paper": {
+    "path": "paper.txt",
+    "sha256": "ec03b2da9f560f2b14453606588fa171a68b3379d44ec0273076ba5e56e31aa2",
+    "version": "synthetic v1",
+    "pages": [
+      {
+        "number": 1,
+        "text": "Synthetic test document. Linear regression improves prediction error over the declared controls. Figure 1 compares prediction error."
+      }
+    ],
+    "conclusions": [
+      {
+        "id": "C1",
+        "text": "Linear regression improves prediction error over the declared controls.",
+        "page": 1,
+        "quote": "Linear regression improves prediction error over the declared controls."
+      }
+    ],
+    "experiments": [
+      {
+        "id": "E1",
+        "labels": [
+          "figure-1"
+        ],
+        "page": 1,
+        "quote": "Figure 1 compares prediction error.",
+        "core": true,
+        "conclusion_ids": [
+          "C1"
+        ]
+      }
+    ],
+    "inventory_review": {
+      "complete": true,
+      "reviewer": "synthetic-fixture-reviewer",
+      "notes": "Complete self-owned synthetic inventory"
+    }
+  },
+  "repository": {
+    "path": "artifact",
+    "files": [
+      {
+        "path": "experiment.py",
+        "sha256": "b71b84f17d846e242cab32500da6bc7c6ad712cda93972c50d88d7a66731d8bd"
+      },
+      {
+        "path": "data.json",
+        "sha256": "cc9b7e10682e4270b9c7bf5e528bcbbed4d3d7c79e33b264e1458bd33b8639e1"
+      },
+      {
+        "path": "targets.jsonl",
+        "sha256": "afffb2e8f685dd6a89fe574bd75b7a5a94cd9ab2ea725bc855b27f9d6f358e3c"
+      },
+      {
+        "path": "train.ids",
+        "sha256": "ea6df06cd701b31d8edd20773a9b6b6dbd9916057a6cdbb40ddfde5b5723c265"
+      },
+      {
+        "path": "test.ids",
+        "sha256": "ef500251fd985b5f2fd3e5b464022f06622f280c5313473c2f561d3857af3c32"
+      },
+      {
+        "path": "settings.json",
+        "sha256": "3aeb11277c0b5105ebff0426fa26b7b5f7d02c598a018bf096ac358992aca7f0"
+      }
+    ],
+    "components": {
+      "method": [
+        "experiment.py"
+      ],
+      "preprocess": [
+        "experiment.py"
+      ],
+      "train": [
+        "experiment.py"
+      ],
+      "evaluate": [
+        "experiment.py"
+      ]
+    },
+    "method_review": {
+      "verified": true,
+      "reviewer": "synthetic-fixture-reviewer",
+      "source": "Synthetic paper p1 and experiment.py",
+      "notes": "Known linear fit, constant control, and no-intercept ablation",
+      "citations": [
+        {
+          "page": 1,
+          "quote": "Linear regression improves prediction error over the declared controls.",
+          "paths": [
+            "experiment.py"
+          ]
+        }
+      ]
+    }
+  },
+  "datasets": [
+    {
+      "id": "synthetic",
+      "source": {
+        "url": "generated:test",
+        "version": "v1",
+        "license": "self-owned"
+      },
+      "files": [
+        {
+          "path": "data.json",
+          "sha256": "cc9b7e10682e4270b9c7bf5e528bcbbed4d3d7c79e33b264e1458bd33b8639e1"
+        },
+        {
+          "path": "targets.jsonl",
+          "sha256": "afffb2e8f685dd6a89fe574bd75b7a5a94cd9ab2ea725bc855b27f9d6f358e3c"
+        }
+      ],
+      "splits": {
+        "train": {
+          "path": "train.ids",
+          "sha256": "ea6df06cd701b31d8edd20773a9b6b6dbd9916057a6cdbb40ddfde5b5723c265",
+          "source": "disjoint generated IDs"
+        },
+        "test": {
+          "path": "test.ids",
+          "sha256": "ef500251fd985b5f2fd3e5b464022f06622f280c5313473c2f561d3857af3c32",
+          "source": "disjoint generated IDs"
+        }
+      },
+      "preprocessing_not_applicable": "Generated fixture is already numeric"
+    }
+  ],
+  "environment": {
+    "dockerfile": "Dockerfile",
+    "dockerfile_sha256": "9bba4755ce79ecdd46f26c87f61325865c9051e8d99bf8bb095ba8edcb5ca7b7",
+    "verify": [
+      [
+        "python3",
+        "-c",
+        "import sys; assert sys.version_info[:2] == (3,11)"
+      ]
+    ],
+    "expected": {
+      "python": "3.11",
+      "packages": {}
+    }
+  },
+  "resources": {
+    "max_seconds": 240,
+    "cpus": 1,
+    "memory_bytes": 1073741824,
+    "price_per_hour_usd": 0
+  },
+  "experiments": [
+    {
+      "id": "regression",
+      "paper_experiment": "E1",
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "config": {
+        "path": "settings.json",
+        "sha256": "3aeb11277c0b5105ebff0426fa26b7b5f7d02c598a018bf096ac358992aca7f0",
+        "expected": {
+          "hyperparameters": {
+            "fit": "least_squares"
+          },
+          "initialization": "closed_form",
+          "augmentation": "none",
+          "selection": "all training examples; no tuning",
+          "stopping": "closed form solution"
+        },
+        "source": "synthetic test protocol"
+      },
+      "variants": [
+        {
+          "id": "method",
+          "role": "method",
+          "settings": {
+            "algorithm": "linear",
+            "fit_intercept": true
+          }
+        },
+        {
+          "id": "baseline",
+          "role": "baseline",
+          "settings": {
+            "algorithm": "constant",
+            "fit_intercept": true
+          }
+        },
+        {
+          "id": "ablation",
+          "role": "ablation",
+          "settings": {
+            "algorithm": "linear",
+            "fit_intercept": false
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "prepare",
+          "kind": "prepare",
+          "argv": [
+            "python3",
+            "{repo}/experiment.py",
+            "prepare",
+            "{config}"
+          ],
+          "needs": [],
+          "inputs": [
+            "repo:data.json",
+            "repo:train.ids",
+            "repo:test.ids",
+            "config.json"
+          ],
+          "outputs": [
+            "prepared.json",
+            "train.ids",
+            "test.ids"
+          ]
+        },
+        {
+          "id": "train",
+          "kind": "train",
+          "argv": [
+            "python3",
+            "{repo}/experiment.py",
+            "train",
+            "{config}"
+          ],
+          "needs": [
+            "prepare"
+          ],
+          "inputs": [
+            "prepared.json",
+            "config.json"
+          ],
+          "outputs": [
+            "model.json",
+            "used-config.json"
+          ]
+        },
+        {
+          "id": "evaluate",
+          "kind": "evaluate",
+          "argv": [
+            "python3",
+            "{repo}/experiment.py",
+            "evaluate",
+            "{config}"
+          ],
+          "needs": [
+            "train"
+          ],
+          "inputs": [
+            "model.json",
+            "prepared.json"
+          ],
+          "outputs": [
+            "metrics.json",
+            "predictions.jsonl"
+          ]
+        }
+      ],
+      "training_evidence": {
+        "stage_id": "train",
+        "model_outputs": [
+          "model.json"
+        ],
+        "used_config_path": "used-config.json"
+      },
+      "split_ids": {
+        "train": {
+          "path": "train.ids",
+          "count": 21
+        },
+        "test": {
+          "path": "test.ids",
+          "count": 10
+        }
+      },
+      "fairness": {
+        "source": "Synthetic controlled protocol: fixed data/seed/budget, only algorithm or intercept changes",
+        "selection_protocol": "none",
+        "allowed_variant_differences": {
+          "baseline": [
+            "algorithm"
+          ],
+          "ablation": [
+            "fit_intercept"
+          ]
+        }
+      },
+      "metric": {
+        "path": "metrics.json",
+        "key": "mse",
+        "direction": "lower",
+        "implementation": "mse",
+        "records_path": "predictions.jsonl",
+        "targets_path": "targets.jsonl",
+        "targets_sha256": "afffb2e8f685dd6a89fe574bd75b7a5a94cd9ab2ea725bc855b27f9d6f358e3c",
+        "ids_path": "test.ids"
+      },
+      "comparisons": [
+        {
+          "method": "method",
+          "other": "baseline"
+        },
+        {
+          "method": "method",
+          "other": "ablation"
+        }
+      ]
+    }
+  ]
+}

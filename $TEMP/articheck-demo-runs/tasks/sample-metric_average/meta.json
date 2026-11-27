@@ -1,0 +1,11 @@
+{
+  "id": "sample-metric_average",
+  "title": "Macro F1 · 指标计算核查",
+  "paper_id": "toy-artifact-v1-metric_average",
+  "repo_id": "toy-artifact-v1",
+  "manifest_path": "D:\\比赛项目\\比赛项目完善\\ArtiCheck-main\\$TEMP\\articheck-demo-runs\\samples\\metric_average\\task.json",
+  "trusted_sample": true,
+  "sample_id": "metric_average",
+  "created_at": "2026-11-27T14:08:02.121232+00:00",
+  "claim_count": 3
+}
